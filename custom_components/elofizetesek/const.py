@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 DOMAIN = "elofizetesek"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 CONF_IMAP_ENTRIES = "imap_entries"
 CONF_SETUP_IMAP = "setup_imap"

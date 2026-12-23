@@ -6,7 +6,6 @@ from types import MappingProxyType
 
 import voluptuous as vol
 
-from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState, ConfigSubentry
 from homeassistant.const import Platform
@@ -15,6 +14,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
+from .card import async_add_card, async_remove_card
 from .const import CARD_URL, DOMAIN, EVENT_IMAP, SERVICE_ADD, SERVICE_REMOVE, SUBENTRY, VERSION
 from .manager import SubscriptionManager
 from .parser import CYCLES
@@ -46,7 +46,6 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
     card = Path(__file__).parent / "frontend" / "elofizetesek-card.js"
     await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(card), True)])
-    add_extra_js_url(hass, f"{CARD_URL}?v={VERSION}")
 
     async def add(call: ServiceCall) -> None:
         """The same as the button on the page of the integration."""
@@ -71,6 +70,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    await async_add_card(hass, CARD_URL, VERSION)
     manager = SubscriptionManager(hass, entry)
     await manager.async_start()
     entry.runtime_data = manager
@@ -87,6 +87,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Deleted by the user: the card goes with the last entry."""
+    if not any(e.entry_id != entry.entry_id for e in hass.config_entries.async_entries(DOMAIN)):
+        await async_remove_card(hass, CARD_URL)
 
 
 async def _async_reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
