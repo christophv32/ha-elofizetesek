@@ -1,0 +1,166 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Előfizetés-figyelő",
+        "description": "Mennyibe kerülnek az előfizetéseid, mikor újulnak meg, és melyik drágult. A leveleid nem hagyják el a Home Assistantet.",
+        "data": {
+          "imap_entries": "Figyelt postafiókok",
+          "setup_imap": "Az IMAP beállítása helyettem",
+          "rates": "Átváltás forintra",
+          "days": "Szóljon ennyi nappal a megújulás előtt"
+        },
+        "data_description": {
+          "imap_entries": "Azok az IMAP integrációval hozzáadott fiókok, amelyekre a számláid és az előfizetéseid levelei jönnek. Üresen is hagyhatod, akkor kézzel veheted fel őket.",
+          "setup_imap": "Megadja az IMAP integrációnak azt a sablont, amellyel a hosszú levelek is teljesen átjönnek. Ha már van sablonod, azt nem írja felül.",
+          "rates": "Naponta egyszer letölti az Európai Központi Bank árfolyamait, hogy az eurós és dolláros díjak is beleszámítsanak az összegbe. Rólad semmit nem küld el.",
+          "days": "Reggel 9-kor eseményt küld, amelyből értesítést készíthetsz."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Már be van állítva."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Beállítások",
+        "data": {
+          "imap_entries": "Figyelt postafiókok",
+          "setup_imap": "Az IMAP beállítása helyettem",
+          "rates": "Átváltás forintra",
+          "days": "Szóljon ennyi nappal a megújulás előtt"
+        },
+        "data_description": {
+          "imap_entries": "Azok az IMAP integrációval hozzáadott fiókok, amelyekre a számláid és az előfizetéseid levelei jönnek. Üresen is hagyhatod, akkor kézzel veheted fel őket.",
+          "setup_imap": "Megadja az IMAP integrációnak azt a sablont, amellyel a hosszú levelek is teljesen átjönnek. Ha már van sablonod, azt nem írja felül.",
+          "rates": "Naponta egyszer letölti az Európai Központi Bank árfolyamait, hogy az eurós és dolláros díjak is beleszámítsanak az összegbe. Rólad semmit nem küld el.",
+          "days": "Reggel 9-kor eseményt küld, amelyből értesítést készíthetsz."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "elofizetes": {
+      "entry_type": "Előfizetés",
+      "initiate_flow": {
+        "user": "Előfizetés hozzáadása",
+        "reconfigure": "Előfizetés módosítása"
+      },
+      "step": {
+        "user": {
+          "title": "Előfizetés hozzáadása",
+          "data": {
+            "nev": "Név",
+            "osszeg": "Összeg",
+            "penznem": "Pénznem",
+            "ciklus": "Milyen gyakran fizeted?",
+            "megujul": "Következő fizetés napja"
+          },
+          "data_description": {
+            "megujul": "Egy régebbi fizetés napja is jó, abból kiszámolja a következőt."
+          }
+        },
+        "reconfigure": {
+          "title": "Előfizetés módosítása",
+          "data": {
+            "nev": "Név",
+            "osszeg": "Összeg",
+            "penznem": "Pénznem",
+            "ciklus": "Milyen gyakran fizeted?",
+            "megujul": "Következő fizetés napja"
+          },
+          "data_description": {
+            "megujul": "Egy régebbi fizetés napja is jó, abból kiszámolja a következőt."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Az előfizetés módosult."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "monthly": {
+        "name": "Havi költség"
+      },
+      "yearly": {
+        "name": "Éves költség"
+      },
+      "next": {
+        "name": "Következő megújulás"
+      },
+      "count": {
+        "name": "Aktív előfizetések"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Megújulások"
+      }
+    }
+  },
+  "selector": {
+    "ciklus": {
+      "options": {
+        "ho": "Havonta",
+        "negyedev": "Negyedévente",
+        "felev": "Félévente",
+        "ev": "Évente",
+        "ketev": "Kétévente"
+      }
+    },
+    "penznem": {
+      "options": {
+        "huf": "Forint (Ft)",
+        "eur": "Euró (€)",
+        "usd": "Dollár ($)",
+        "gbp": "Font (£)",
+        "chf": "Svájci frank",
+        "czk": "Cseh korona",
+        "pln": "Zloty",
+        "ron": "Lej"
+      }
+    }
+  },
+  "services": {
+    "hozzaadas": {
+      "name": "Előfizetés hozzáadása",
+      "description": "Kézzel vesz fel egy előfizetést.",
+      "fields": {
+        "nev": {
+          "name": "Név",
+          "description": "Amire előfizettél."
+        },
+        "osszeg": {
+          "name": "Összeg",
+          "description": "Egy időszak díja."
+        },
+        "penznem": {
+          "name": "Pénznem",
+          "description": "Amiben a díjat felszámítják."
+        },
+        "ciklus": {
+          "name": "Milyen gyakran fizeted?",
+          "description": "Az időszak hossza."
+        },
+        "megujul": {
+          "name": "Következő fizetés napja",
+          "description": "Egy régebbi fizetés napja is jó."
+        }
+      }
+    },
+    "torles": {
+      "name": "Előfizetés levétele",
+      "description": "Leveszi az előfizetést a listáról. Magát az előfizetést nem mondja le.",
+      "fields": {
+        "id": {
+          "name": "Azonosító",
+          "description": "Az előfizetés azonosítója az „elofizetesek” attribútumból."
+        }
+      }
+    }
+  }
+}

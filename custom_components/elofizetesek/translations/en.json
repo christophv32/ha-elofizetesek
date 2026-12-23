@@ -1,0 +1,166 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Subscription tracker",
+        "description": "What your subscriptions cost, when they renew, and which became more expensive. Your mails do not leave Home Assistant.",
+        "data": {
+          "imap_entries": "Watched mailboxes",
+          "setup_imap": "Set up IMAP for me",
+          "rates": "Convert to your currency",
+          "days": "Days before the renewal to tell"
+        },
+        "data_description": {
+          "imap_entries": "The accounts added with the IMAP integration that receive your receipts and subscription mails. Leave it empty to add them by hand.",
+          "setup_imap": "Gives the IMAP integration the template that lets long mails through. An existing template is not overwritten.",
+          "rates": "Downloads the rates of the European Central Bank once a day, so that prices in other currencies count too. Nothing about you is sent.",
+          "days": "Sends an event at 9 in the morning that you can turn into a notification."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "imap_entries": "Watched mailboxes",
+          "setup_imap": "Set up IMAP for me",
+          "rates": "Convert to your currency",
+          "days": "Days before the renewal to tell"
+        },
+        "data_description": {
+          "imap_entries": "The accounts added with the IMAP integration that receive your receipts and subscription mails. Leave it empty to add them by hand.",
+          "setup_imap": "Gives the IMAP integration the template that lets long mails through. An existing template is not overwritten.",
+          "rates": "Downloads the rates of the European Central Bank once a day, so that prices in other currencies count too. Nothing about you is sent.",
+          "days": "Sends an event at 9 in the morning that you can turn into a notification."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "elofizetes": {
+      "entry_type": "Subscription",
+      "initiate_flow": {
+        "user": "Add subscription",
+        "reconfigure": "Change subscription"
+      },
+      "step": {
+        "user": {
+          "title": "Add subscription",
+          "data": {
+            "nev": "Name",
+            "osszeg": "Amount",
+            "penznem": "Currency",
+            "ciklus": "How often do you pay?",
+            "megujul": "Day of the next payment"
+          },
+          "data_description": {
+            "megujul": "The day of an earlier payment is fine too, the next one is worked out from it."
+          }
+        },
+        "reconfigure": {
+          "title": "Change subscription",
+          "data": {
+            "nev": "Name",
+            "osszeg": "Amount",
+            "penznem": "Currency",
+            "ciklus": "How often do you pay?",
+            "megujul": "Day of the next payment"
+          },
+          "data_description": {
+            "megujul": "The day of an earlier payment is fine too, the next one is worked out from it."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "The subscription was changed."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "monthly": {
+        "name": "Monthly cost"
+      },
+      "yearly": {
+        "name": "Yearly cost"
+      },
+      "next": {
+        "name": "Next renewal"
+      },
+      "count": {
+        "name": "Active subscriptions"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Renewals"
+      }
+    }
+  },
+  "selector": {
+    "ciklus": {
+      "options": {
+        "ho": "Monthly",
+        "negyedev": "Quarterly",
+        "felev": "Every half year",
+        "ev": "Yearly",
+        "ketev": "Every two years"
+      }
+    },
+    "penznem": {
+      "options": {
+        "huf": "Forint (Ft)",
+        "eur": "Euro (€)",
+        "usd": "Dollar ($)",
+        "gbp": "Pound (£)",
+        "chf": "Swiss franc",
+        "czk": "Czech koruna",
+        "pln": "Zloty",
+        "ron": "Leu"
+      }
+    }
+  },
+  "services": {
+    "hozzaadas": {
+      "name": "Add subscription",
+      "description": "Adds a subscription by hand.",
+      "fields": {
+        "nev": {
+          "name": "Name",
+          "description": "What you pay for."
+        },
+        "osszeg": {
+          "name": "Amount",
+          "description": "Price of one period."
+        },
+        "penznem": {
+          "name": "Currency",
+          "description": "Currency of the price."
+        },
+        "ciklus": {
+          "name": "How often do you pay?",
+          "description": "Length of the period."
+        },
+        "megujul": {
+          "name": "Day of the next payment",
+          "description": "An earlier payment is fine too."
+        }
+      }
+    },
+    "torles": {
+      "name": "Take off subscription",
+      "description": "Takes the subscription off the list. It does not cancel the subscription itself.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "ID of the subscription from the \"elofizetesek\" attribute."
+        }
+      }
+    }
+  }
+}
