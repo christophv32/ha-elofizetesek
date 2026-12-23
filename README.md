@@ -85,6 +85,8 @@ A már meglévő leveleid közül csak a legutolsót dolgozza fel. A meglévő e
 
 Irányítópult → szerkesztés → **Kártya hozzáadása → Előfizetés-figyelő**.
 
+> **Nem látod a kártyát?** Előbb az integrációt kell hozzáadni a **Beállítások → Eszközök és szolgáltatások** alatt, a HACS csak letölti. Utána frissítsd az oldalt, telefonon zárd be és nyisd meg az alkalmazást. A kártya magától bekerül a **Beállítások → Irányítópultok → ⋮ → Erőforrások** közé. Ha az erőforrásaidat YAML-ban vezeted, neked kell felvenned: `/elofizetesek/elofizetesek-card.js`, típusa `module`.
+
 <img src="images/szerkeszto.png" alt="A kártya szerkesztője" width="640">
 
 ```yaml
@@ -167,7 +169,7 @@ logger:
     custom_components.elofizetesek: debug
 ```
 
-Nem látszik a kártya? Frissítsd az oldalt Ctrl+F5-tel, telefonon zárd be és nyisd meg az alkalmazást.
+Nem látszik a kártya? Lásd a [Kártya](#kártya) résznél.
 
 ## Licenc
 
