@@ -1,0 +1,10 @@
+{
+  "services": {
+    "hozzaadas": {
+      "service": "mdi:playlist-plus"
+    },
+    "torles": {
+      "service": "mdi:playlist-remove"
+    }
+  }
+}

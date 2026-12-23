@@ -1,0 +1,41 @@
+hozzaadas:
+  fields:
+    nev:
+      required: true
+      example: Netflix
+      selector:
+        text:
+    osszeg:
+      required: true
+      example: 3990
+      selector:
+        number:
+          min: 0
+          step: any
+          mode: box
+    penznem:
+      default: HUF
+      selector:
+        select:
+          translation_key: penznem
+          mode: dropdown
+          options: [HUF, EUR, USD, GBP, CHF, CZK, PLN, RON]
+    ciklus:
+      default: ho
+      selector:
+        select:
+          translation_key: ciklus
+          mode: dropdown
+          options: [ho, negyedev, felev, ev, ketev]
+    megujul:
+      required: true
+      example: "2027-01-15"
+      selector:
+        date:
+torles:
+  fields:
+    id:
+      required: true
+      example: netflix
+      selector:
+        text:
